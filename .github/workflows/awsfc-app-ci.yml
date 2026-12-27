@@ -100,6 +100,8 @@ jobs:
           fi
 
           node app/tests/demo-smoke.mjs
+          node app/tests/finops-smoke.mjs
+          node app/tests/high-cardinality.mjs 100
           node app/tests/standalone-smoke.mjs
           node app/tests/standalone-dispatch-smoke.mjs
 

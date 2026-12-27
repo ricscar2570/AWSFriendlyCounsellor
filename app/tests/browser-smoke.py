@@ -128,6 +128,28 @@ with server() as base, sync_playwright() as p:
     download = download_info.value
     assert_true(download.suggested_filename.endswith(".json"), "backup download expected")
 
+    page.goto(f"{base}/index.html#/finops", wait_until="networkidle")
+    panel = page.locator(".ledger")
+    panel.locator('[data-cost="sample"]').click()
+    panel.get_by_text("Net 14.9", exact=True).wait_for(timeout=8000)
+    for action, fixture in [("report", "report.json"), ("batch", "costs.json")]:
+        with page.expect_download() as downloaded:
+            panel.locator(f'[data-cost="{action}"]').click()
+        value = json.loads(downloaded.value.path().read_text())
+        expected = json.loads((ROOT / "tests" / fixture).read_text())
+        if action == "batch":
+            for obj in [value, expected]:
+                obj["rows"].sort(key=lambda row: json.dumps(row, sort_keys=True))
+        assert_true(value == expected, "golden " + action)
+    page.set_viewport_size({"width": 390, "height": 844})
+    assert_true(panel.evaluate("el => el.scrollWidth <= el.clientWidth + 1"), "mobile ledger")
+    panel.locator("input").set_input_files({"name": "invalid.csv", "mimeType": "text/csv",
+        "buffer": b"date,service,currency,amount\n2026-02-31,S3,USD,4"})
+    panel.locator('[data-cost="import"]').click()
+    panel.get_by_text("1 rejected", exact=False).wait_for(timeout=5000)
+    assert_true(panel.locator("[data-export]").is_hidden(), "invalid batch blocked")
+    page.set_viewport_size({"width": 1280, "height": 720})
+
     # Persistence must survive a normal reload.
     page.goto(f"{base}/index.html#/dashboard", wait_until="networkidle")
     page.reload(wait_until="networkidle")
@@ -141,6 +163,44 @@ with server() as base, sync_playwright() as p:
     page.reload(wait_until="domcontentloaded")
     page.locator("h1").filter(has_text="Good to see you").wait_for()
     context.set_offline(False)
+
+    # No workspace or tenant is required to review an export.
+    fresh = browser.new_context(service_workers="block")
+    review = fresh.new_page()
+    review.goto(f"{base}/index.html#/costs", wait_until="networkidle")
+    review.locator('[data-cost="sample"]').click()
+    review.get_by_text("Net 14.9", exact=True).wait_for(timeout=5000)
+    assert_true(review.locator('[data-cost="verify"]').count() == 0, "offline-only default")
+    review.evaluate("(url)=>localStorage.setItem('awsfc.settings.v1', JSON.stringify({authMode:'local', apiBaseUrl:url}))", base)
+    sent = []
+    def compare_api(route):
+        sent.append(route.request.post_data_json)
+        route.fulfill(json=json.loads((ROOT / "tests" / "report.json").read_text()))
+    review.route("**/api/v1/finops/reconcile", compare_api)
+    review.reload(wait_until="networkidle")
+    review.locator('[data-cost="sample"]').click()
+    review.get_by_text("Net 14.9", exact=True).wait_for(timeout=5000)
+    assert_true(not sent, "no implicit submission")
+    review.locator('[data-cost="verify"]').click()
+    review.get_by_text("API and local report match.", exact=True).wait_for(timeout=5000)
+    assert_true(len(sent) == 1 and sent[0]["version"] == "awsfc.cost.v1", "explicit send")
+    large = "date,service,currency,amount\n" + "".join(
+        f"2024-02-01,svc{i:06},EUR,0.01\n" for i in range(100000))
+    review.locator("[data-billing]").set_input_files(
+        {"name": "scale.csv", "mimeType": "text/csv", "buffer": large.encode()})
+    review.locator('[data-cost="import"]').click()
+    review.get_by_text("100000 aggregates", exact=False).wait_for(timeout=30000)
+    review.get_by_text("Net 1000", exact=True).wait_for(timeout=5000)
+    for action in ("batch", "verify"):
+        assert_true(review.locator(f'[data-cost="{action}"]').is_hidden(), "oversize " + action)
+    with review.expect_download() as exported:
+        review.locator('[data-cost="report"]').click()
+    group = json.loads(exported.value.path().read_text())["groups"][0]
+    assert_true(len(group["services"]) == 100000 and group["net"] == "1000", "full export")
+    assert_true(len(sent) == 1, "no oversized submission")
+    review.locator('[data-cost="sample"]').click()
+    review.locator('[data-cost="verify"]').wait_for(state="visible", timeout=5000)
+    fresh.close()
 
     # Ignore Chromium's favicon lookup if any; application errors are not allowed.
     errors = [e for e in errors if "favicon.ico" not in e]

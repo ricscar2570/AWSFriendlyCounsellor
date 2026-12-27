@@ -1,0 +1,14 @@
+{
+  "runtime": "v24.24.0",
+  "bytes": 252000029,
+  "elapsed_seconds": 41.989741669999994,
+  "totals_cents": {
+    "EUR": 28700000,
+    "USD": 57300000
+  },
+  "input_rows": 10000000,
+  "accepted_rows": 10000000,
+  "rejected_rows": 0,
+  "aggregated_rows": 400,
+  "reasons": {}
+}
