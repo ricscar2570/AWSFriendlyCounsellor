@@ -11,6 +11,8 @@ function shift(stamp,days){
 // Input comes from parseCostFile().exact, never the legacy number-based snapshots.
 export function analyze(rows){
   const buckets=new Map();
+  // Daily windows are shared by all services in this report only.
+  const windows=new Map();
   for(const row of rows){
     const {currency,estimated,service,date}=row;
     const key=currency+Number(estimated);
@@ -39,7 +41,8 @@ export function analyze(rows){
       services.set(service,sum(data.values()));
       for(const [date,n] of data){
         if(data.size<8||n<=0n)continue;
-        const prior=Array.from({length:7},(_,i)=>data.get(shift(date,-i-1)));
+        if(!windows.has(date))windows.set(date,Array.from({length:7},(_,i)=>shift(date,-i-1)));
+        const prior=windows.get(date).map(stamp=>data.get(stamp));
         if(prior.includes(undefined))continue;
         const baseline=sum(prior);
         if(baseline>0n&&7n*n>2n*baseline)anomalies.push({date,service,amount:money(n),prior_seven_total:money(baseline)});

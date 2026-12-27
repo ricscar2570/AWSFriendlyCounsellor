@@ -1,0 +1,403 @@
+{
+  "baseline_commit": "7e2294aea67b28820c910be3e43906ed59a6f9a5",
+  "baseline": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "services": 10000,
+    "bytes": 353000039,
+    "input_rows": 10000000,
+    "accepted_rows": 10000000,
+    "rejected_rows": 0,
+    "aggregated_rows": 1000000,
+    "reasons": {},
+    "parse_ms": 48326,
+    "analysis_ms": 12437,
+    "total_ms": 60763,
+    "rows_per_second": 164575,
+    "peak_process_rss_kib": 716844,
+    "report_sha256": "31aaec7d6cc326244a6782b17fab04c2a251c6aac0df8a9d50a3e272f57c3a6c",
+    "groups": [
+      {
+        "currency": "EUR",
+        "estimated": false,
+        "net": "200000",
+        "credits": "-20000",
+        "charges": "220000",
+        "forecast_month": "2024-02",
+        "projection": "232000",
+        "services": 8000,
+        "spikes": 0
+      },
+      {
+        "currency": "EUR",
+        "estimated": true,
+        "net": "50300",
+        "credits": "-5000",
+        "charges": "55300",
+        "forecast_month": "2024-02",
+        "projection": null,
+        "services": 2000,
+        "spikes": 100
+      },
+      {
+        "currency": "USD",
+        "estimated": false,
+        "net": "400000",
+        "credits": "-20000",
+        "charges": "420000",
+        "forecast_month": "2024-02",
+        "projection": "464000",
+        "services": 8000,
+        "spikes": 0
+      },
+      {
+        "currency": "USD",
+        "estimated": true,
+        "net": "100300",
+        "credits": "-5000",
+        "charges": "105300",
+        "forecast_month": "2024-02",
+        "projection": null,
+        "services": 2000,
+        "spikes": 100
+      }
+    ]
+  },
+  "scale_runs": [
+    {
+      "node": "v24.24.0",
+      "platform": "linux",
+      "arch": "x64",
+      "services": 100,
+      "bytes": 3530039,
+      "input_rows": 100000,
+      "accepted_rows": 100000,
+      "rejected_rows": 0,
+      "aggregated_rows": 10000,
+      "reasons": {},
+      "parse_ms": 517,
+      "analysis_ms": 28,
+      "total_ms": 545,
+      "rows_per_second": 183424,
+      "peak_process_rss_kib": 70012,
+      "report_sha256": "1dcb2e30c6f32f7a7115cc9a6ce04b2328cfb5c1e88993818917c1cd76daa9d2",
+      "groups": [
+        {
+          "currency": "EUR",
+          "estimated": false,
+          "net": "2000",
+          "credits": "-200",
+          "charges": "2200",
+          "forecast_month": "2024-02",
+          "projection": "2320",
+          "services": 80,
+          "spikes": 0
+        },
+        {
+          "currency": "EUR",
+          "estimated": true,
+          "net": "503",
+          "credits": "-50",
+          "charges": "553",
+          "forecast_month": "2024-02",
+          "projection": null,
+          "services": 20,
+          "spikes": 1
+        },
+        {
+          "currency": "USD",
+          "estimated": false,
+          "net": "4000",
+          "credits": "-200",
+          "charges": "4200",
+          "forecast_month": "2024-02",
+          "projection": "4640",
+          "services": 80,
+          "spikes": 0
+        },
+        {
+          "currency": "USD",
+          "estimated": true,
+          "net": "1003",
+          "credits": "-50",
+          "charges": "1053",
+          "forecast_month": "2024-02",
+          "projection": null,
+          "services": 20,
+          "spikes": 1
+        }
+      ]
+    },
+    {
+      "node": "v24.24.0",
+      "platform": "linux",
+      "arch": "x64",
+      "services": 1000,
+      "bytes": 35300039,
+      "input_rows": 1000000,
+      "accepted_rows": 1000000,
+      "rejected_rows": 0,
+      "aggregated_rows": 100000,
+      "reasons": {},
+      "parse_ms": 7937,
+      "analysis_ms": 359,
+      "total_ms": 8296,
+      "rows_per_second": 120540,
+      "peak_process_rss_kib": 231088,
+      "report_sha256": "7866e4f637186d46fddf50582194cb64334f7913fd937523421374f816a38284",
+      "groups": [
+        {
+          "currency": "EUR",
+          "estimated": false,
+          "net": "20000",
+          "credits": "-2000",
+          "charges": "22000",
+          "forecast_month": "2024-02",
+          "projection": "23200",
+          "services": 800,
+          "spikes": 0
+        },
+        {
+          "currency": "EUR",
+          "estimated": true,
+          "net": "5030",
+          "credits": "-500",
+          "charges": "5530",
+          "forecast_month": "2024-02",
+          "projection": null,
+          "services": 200,
+          "spikes": 10
+        },
+        {
+          "currency": "USD",
+          "estimated": false,
+          "net": "40000",
+          "credits": "-2000",
+          "charges": "42000",
+          "forecast_month": "2024-02",
+          "projection": "46400",
+          "services": 800,
+          "spikes": 0
+        },
+        {
+          "currency": "USD",
+          "estimated": true,
+          "net": "10030",
+          "credits": "-500",
+          "charges": "10530",
+          "forecast_month": "2024-02",
+          "projection": null,
+          "services": 200,
+          "spikes": 10
+        }
+      ]
+    },
+    {
+      "node": "v24.24.0",
+      "platform": "linux",
+      "arch": "x64",
+      "services": 10000,
+      "bytes": 353000039,
+      "input_rows": 10000000,
+      "accepted_rows": 10000000,
+      "rejected_rows": 0,
+      "aggregated_rows": 1000000,
+      "reasons": {},
+      "parse_ms": 48588,
+      "analysis_ms": 1703,
+      "total_ms": 50291,
+      "rows_per_second": 198844,
+      "peak_process_rss_kib": 606120,
+      "report_sha256": "31aaec7d6cc326244a6782b17fab04c2a251c6aac0df8a9d50a3e272f57c3a6c",
+      "groups": [
+        {
+          "currency": "EUR",
+          "estimated": false,
+          "net": "200000",
+          "credits": "-20000",
+          "charges": "220000",
+          "forecast_month": "2024-02",
+          "projection": "232000",
+          "services": 8000,
+          "spikes": 0
+        },
+        {
+          "currency": "EUR",
+          "estimated": true,
+          "net": "50300",
+          "credits": "-5000",
+          "charges": "55300",
+          "forecast_month": "2024-02",
+          "projection": null,
+          "services": 2000,
+          "spikes": 100
+        },
+        {
+          "currency": "USD",
+          "estimated": false,
+          "net": "400000",
+          "credits": "-20000",
+          "charges": "420000",
+          "forecast_month": "2024-02",
+          "projection": "464000",
+          "services": 8000,
+          "spikes": 0
+        },
+        {
+          "currency": "USD",
+          "estimated": true,
+          "net": "100300",
+          "credits": "-5000",
+          "charges": "105300",
+          "forecast_month": "2024-02",
+          "projection": null,
+          "services": 2000,
+          "spikes": 100
+        }
+      ]
+    },
+    {
+      "node": "v24.24.0",
+      "platform": "linux",
+      "arch": "x64",
+      "services": 10000,
+      "bytes": 353000039,
+      "input_rows": 10000000,
+      "accepted_rows": 10000000,
+      "rejected_rows": 0,
+      "aggregated_rows": 1000000,
+      "reasons": {},
+      "parse_ms": 46403,
+      "analysis_ms": 1812,
+      "total_ms": 48214,
+      "rows_per_second": 207407,
+      "peak_process_rss_kib": 618396,
+      "report_sha256": "31aaec7d6cc326244a6782b17fab04c2a251c6aac0df8a9d50a3e272f57c3a6c",
+      "groups": [
+        {
+          "currency": "EUR",
+          "estimated": false,
+          "net": "200000",
+          "credits": "-20000",
+          "charges": "220000",
+          "forecast_month": "2024-02",
+          "projection": "232000",
+          "services": 8000,
+          "spikes": 0
+        },
+        {
+          "currency": "EUR",
+          "estimated": true,
+          "net": "50300",
+          "credits": "-5000",
+          "charges": "55300",
+          "forecast_month": "2024-02",
+          "projection": null,
+          "services": 2000,
+          "spikes": 100
+        },
+        {
+          "currency": "USD",
+          "estimated": false,
+          "net": "400000",
+          "credits": "-20000",
+          "charges": "420000",
+          "forecast_month": "2024-02",
+          "projection": "464000",
+          "services": 8000,
+          "spikes": 0
+        },
+        {
+          "currency": "USD",
+          "estimated": true,
+          "net": "100300",
+          "credits": "-5000",
+          "charges": "105300",
+          "forecast_month": "2024-02",
+          "projection": null,
+          "services": 2000,
+          "spikes": 100
+        }
+      ]
+    },
+    {
+      "node": "v24.24.0",
+      "platform": "linux",
+      "arch": "x64",
+      "services": 10000,
+      "bytes": 353000039,
+      "input_rows": 10000000,
+      "accepted_rows": 10000000,
+      "rejected_rows": 0,
+      "aggregated_rows": 1000000,
+      "reasons": {},
+      "parse_ms": 45526,
+      "analysis_ms": 1744,
+      "total_ms": 47270,
+      "rows_per_second": 211551,
+      "peak_process_rss_kib": 609088,
+      "report_sha256": "31aaec7d6cc326244a6782b17fab04c2a251c6aac0df8a9d50a3e272f57c3a6c",
+      "groups": [
+        {
+          "currency": "EUR",
+          "estimated": false,
+          "net": "200000",
+          "credits": "-20000",
+          "charges": "220000",
+          "forecast_month": "2024-02",
+          "projection": "232000",
+          "services": 8000,
+          "spikes": 0
+        },
+        {
+          "currency": "EUR",
+          "estimated": true,
+          "net": "50300",
+          "credits": "-5000",
+          "charges": "55300",
+          "forecast_month": "2024-02",
+          "projection": null,
+          "services": 2000,
+          "spikes": 100
+        },
+        {
+          "currency": "USD",
+          "estimated": false,
+          "net": "400000",
+          "credits": "-20000",
+          "charges": "420000",
+          "forecast_month": "2024-02",
+          "projection": "464000",
+          "services": 8000,
+          "spikes": 0
+        },
+        {
+          "currency": "USD",
+          "estimated": true,
+          "net": "100300",
+          "credits": "-5000",
+          "charges": "105300",
+          "forecast_month": "2024-02",
+          "projection": null,
+          "services": 2000,
+          "spikes": 100
+        }
+      ]
+    }
+  ],
+  "legacy_recheck": {
+    "runtime": "v24.24.0",
+    "bytes": 252000029,
+    "elapsed_seconds": 40.43021135200001,
+    "totals_cents": {
+      "EUR": 28700000,
+      "USD": 57300000
+    },
+    "input_rows": 10000000,
+    "accepted_rows": 10000000,
+    "rejected_rows": 0,
+    "aggregated_rows": 400,
+    "reasons": {}
+  }
+}

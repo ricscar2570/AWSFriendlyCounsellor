@@ -12,6 +12,24 @@ Open [Cost reconciliation](https://ricscar2570.github.io/AWSFriendlyCounsellor/a
 
 Run `node app/tests/finops-smoke.mjs` for parity against the backend fixtures, or `node app/tests/benchmark-costs.mjs` on Node 24 for the [synthetic benchmark](app/tests/benchmark-result.json). A single local run processed 10,000,000 rows (252,000,029 bytes) into 400 aggregates in 41.99 seconds with zero rejects. Independently asserted net totals were EUR 287,000 and USD 573,000. Timing covers parsing and aggregation, excluding input generation, network, SQLite and cloud deployment. Memory grows with distinct groups. This low-cardinality workload is not a production throughput guarantee.
 
+## High-cardinality reconciliation
+
+Run `node app/tests/high-cardinality.mjs 10000` on Node 24 with at least 400 MB of temporary disk and adequate memory. Use 100 or 1000 for smaller runs. Only synthetic data is generated. The input file is removed after the run. CI runs the small case and checks the full export of 100,000 distinct service labels in Chromium.
+
+The full workload streams **10,000,000 CSV rows** (353,000,039 bytes) into **1,000,000 signed aggregates**. It covers 10,000 synthetic service labels, 25 February dates in a leap year, two currencies and two signs, with 10 repeats per key. One fifth of labels represent estimates. The independent cents calculation checks key uniqueness, every amount, all service totals, charges, credits, projections and 200 injected spikes. Cross-runtime SHA-256 fingerprints of complete canonical reports are shared with the [Python API benchmark](https://github.com/ricscar2570/aws-friendly-counsellor/pull/36).
+
+| Input rows | Signed aggregates | Parse (s) | Analyze (s) | Total (s) | Peak RSS (MiB) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 100,000 | 10,000 | 0.517 | 0.028 | 0.545 | 68.4 |
+| 1,000,000 | 100,000 | 7.937 | 0.359 | 8.296 | 225.7 |
+| 10,000,000 | 1,000,000 | 48.588 | 1.703 | 50.291 | 591.9 |
+| 10,000,000 | 1,000,000 | 46.403 | 1.812 | 48.214 | 603.9 |
+| 10,000,000 | 1,000,000 | 45.526 | 1.744 | 47.270 | 594.8 |
+
+The median of three full runs was **48.214 seconds** (207,407 rows/s). The [measurement log](app/tests/scale-results.json) includes a single run on the previous implementation (60.763 seconds), the scale runs and a repeat of the legacy benchmark. All full runs produced identical reports and zero rejects. Timings cover stream reads, aggregation, sorting and report calculation. They exclude CSV generation, assertions, hashing, network and database work. Peak RSS covers the entire Node process, including generation and checks. Runs used a shared Linux host with other test activity. Timing differences are indicative and are not an SLA.
+
+Memory grows with distinct keys. The full run is a Node stress test. Avoid large imports on memory-constrained phones. Above 10,000 aggregates the browser only exports the report. Split inputs into disjoint batches for the API. Legacy project snapshots retain their existing net amounts and limits.
+
 ## Historical application notes
 
 ---

@@ -69,14 +69,15 @@ export function bindCosts(root,api){
       const file=action==='sample'?sample():input.files[0];
       if(!file)throw new Error('Choose a billing file first.');
       status.textContent='Reading…';
-      const {exact,stats}=await parseCostFile(file,{currency:'',onProgress:p=>status.textContent='Read '+p.bytes+' bytes'});
+      const {exact,stats}=await parseCostFile(file,{currency:'',exactOnly:true,onProgress:p=>status.textContent='Read '+p.bytes+' bytes'});
       status.textContent=file.name+' · '+stats.accepted_rows+' accepted · '+stats.rejected_rows+' rejected · '+exact.length+' aggregates';
       if(stats.rejected_rows||!exact.length){
         status.textContent+=' · No report. Check input '+JSON.stringify(stats.reasons);
         return;
       }
       const report=analyze(exact);
-      saved.set(panel,{report,batch:{version:'awsfc.cost.v1',rows:exact}});
+      // Large exports are report-only. Do not retain all aggregate rows in the UI.
+      saved.set(panel,exact.length>10000?{report}:{report,batch:{version:'awsfc.cost.v1',rows:exact}});
       panel.querySelector('[data-results]').innerHTML=`<div class="ledger-grid">${report.groups.slice(0,30).map(card).join('')}</div>
       <p>Projection requires actuals from day one with no missing dates. Spikes exceed twice the positive prior seven-day mean. Preview limited to 30 entries per list. Export the report for full detail.</p>`;
       panel.querySelector('[data-export]').hidden=false;

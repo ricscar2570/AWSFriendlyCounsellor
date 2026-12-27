@@ -59,7 +59,7 @@ export function normalizeCostRow(input,{fallbackDate='',currency='USD'}={}){
   return typeof row==='string'?null:{...row,amount:Number(money(row.amount))};
 }
 
-export function createCostAggregator({fallbackDate='',currency='USD'}={}){
+export function createCostAggregator({fallbackDate='',currency='USD',exactOnly=false}={}){
   const map=new Map(), reasons={};
   let input=0,rejected=0;
   function reject(reason){rejected++;reasons[reason]=(reasons[reason]||0)+1}
@@ -78,6 +78,10 @@ export function createCostAggregator({fallbackDate='',currency='USD'}={}){
       const exact=[...map.values()].map(row=>({...row,amount:money(row.amount)}))
         .sort((a,b)=>a.date.localeCompare(b.date)||a.service.localeCompare(b.service));
       if(exact.some(r=>units(r.amount)===null))throw new Error('Aggregate exceeds portable amount range');
+      const stats={input_rows:input,accepted_rows:input-rejected,rejected_rows:rejected,
+                   aggregated_rows:map.size,reasons};
+      // Avoid constructing an unused net snapshot for large, signed reports.
+      if(exactOnly)return {exact,stats};
       // Project snapshots historically net credits within each daily service key.
       const legacy=new Map();
       for(const row of map.values()){
@@ -88,9 +92,7 @@ export function createCostAggregator({fallbackDate='',currency='USD'}={}){
       }
       const rows=[...legacy.values()].map(r=>({...r,amount:Number(money(r.amount))}))
         .sort((a,b)=>a.date.localeCompare(b.date)||a.service.localeCompare(b.service));
-      return {exact,rows,
-              stats:{input_rows:input,accepted_rows:input-rejected,rejected_rows:rejected,
-                     aggregated_rows:map.size,reasons}};
+      return {exact,rows,stats};
     }
   };
 }
@@ -125,8 +127,8 @@ function csvRecordBoundary(text){
   return -1;
 }
 
-export async function parseCostFile(file,{fallbackDate='',currency='USD',onProgress=()=>{}}={}){
-  const originalName=String(file?.name||'').toLowerCase(),gzip=originalName.endsWith('.gz'),name=gzip?originalName.slice(0,-3):originalName; const agg=createCostAggregator({fallbackDate,currency});
+export async function parseCostFile(file,{fallbackDate='',currency='USD',exactOnly=false,onProgress=()=>{}}={}){
+  const originalName=String(file?.name||'').toLowerCase(),gzip=originalName.endsWith('.gz'),name=gzip?originalName.slice(0,-3):originalName; const agg=createCostAggregator({fallbackDate,currency,exactOnly});
   if(name.endsWith('.parquet'))throw new Error('Parquet CUR is not decoded in this dependency-free browser build. Export CSV/NDJSON or use the optional AWS connector.');
   if(gzip&&typeof DecompressionStream==='undefined')throw new Error('This browser cannot decompress gzip streams. Use an uncompressed CSV/NDJSON file or the optional AWS connector.');
   if(gzip&&name.endsWith('.json')&&!name.endsWith('.ndjson'))throw new Error('Gzipped JSON arrays are intentionally rejected; use CSV.gz or NDJSON.gz for streaming import.');

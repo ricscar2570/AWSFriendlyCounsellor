@@ -24,4 +24,9 @@ assert.equal(analyze([{...sample.rows[0],amount:'-1'}]).groups[0].projection,'-2
 assert.equal(money(units('-999999999999999999.000000000001')),'-999999999999999999.000000000001');
 await assert.rejects(parse(csv+'2024-01-01,"bad,1,USD'),/quote/);
 await assert.rejects(parse('date,amount,amount\n'),/header/);
+const fast=await parseCostFile(new File([JSON.stringify(sample.rows)],'test.json'),{exactOnly:true});
+assert.ok(!('rows' in fast));
+assert.deepEqual(analyze(fast.exact),expected);
+const shuffled=sample.rows.map(r=>({...r,service:'Shared'})).reverse();
+assert.deepEqual(analyze(shuffled),analyze(shuffled.reverse()));
 console.log('FINOPS PASS');

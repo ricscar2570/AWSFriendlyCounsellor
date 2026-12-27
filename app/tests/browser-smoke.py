@@ -184,6 +184,22 @@ with server() as base, sync_playwright() as p:
     review.locator('[data-cost="verify"]').click()
     review.get_by_text("API and local report match.", exact=True).wait_for(timeout=5000)
     assert_true(len(sent) == 1 and sent[0]["version"] == "awsfc.cost.v1", "explicit send")
+    large = "date,service,currency,amount\n" + "".join(
+        f"2024-02-01,svc{i:06},EUR,0.01\n" for i in range(100000))
+    review.locator("[data-billing]").set_input_files(
+        {"name": "scale.csv", "mimeType": "text/csv", "buffer": large.encode()})
+    review.locator('[data-cost="import"]').click()
+    review.get_by_text("100000 aggregates", exact=False).wait_for(timeout=30000)
+    review.get_by_text("Net 1000", exact=True).wait_for(timeout=5000)
+    for action in ("batch", "verify"):
+        assert_true(review.locator(f'[data-cost="{action}"]').is_hidden(), "oversize " + action)
+    with review.expect_download() as exported:
+        review.locator('[data-cost="report"]').click()
+    group = json.loads(exported.value.path().read_text())["groups"][0]
+    assert_true(len(group["services"]) == 100000 and group["net"] == "1000", "full export")
+    assert_true(len(sent) == 1, "no oversized submission")
+    review.locator('[data-cost="sample"]').click()
+    review.locator('[data-cost="verify"]').wait_for(state="visible", timeout=5000)
     fresh.close()
 
     # Ignore Chromium's favicon lookup if any; application errors are not allowed.
