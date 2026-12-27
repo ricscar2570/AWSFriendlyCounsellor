@@ -7,3 +7,12 @@
 @media(max-width:900px){.scenario-grid{grid-template-columns:1fr}.finops-row{grid-template-columns:1fr auto}.finops-row b,.finops-row em{grid-column:2}}
 /* M4-LF2 hardening affordances */
 .pill.danger{background:rgba(255,114,114,.12);color:#ffc0c0}.pill.aging{background:rgba(245,166,35,.12);color:#ffd08a}.pill.stale,.pill.expired{background:rgba(255,114,114,.12);color:#ffc0c0}.warning+.warning{margin-top:8px}input[type=file]{padding:9px}.panel .history button b{white-space:nowrap}.security-note code{word-break:break-all}
+
+.ledger { overflow-wrap:anywhere; margin-bottom:1.25rem }
+.ledger-actions { display:flex; flex-wrap:wrap; gap:.6rem; margin-block:1rem }
+.ledger [hidden] { display:none }
+.ledger input,.ledger button { max-width:100%; white-space:normal }
+.ledger-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1rem }
+.ledger-grid article { border:1px solid #7998a966; border-radius:1rem; padding:1rem; font-variant-numeric:tabular-nums }
+.ledger-grid strong { font-size:1.35rem }
+.ledger-grid summary { cursor:pointer; padding:.3rem 0 }

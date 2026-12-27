@@ -1,0 +1,82 @@
+{
+  "version": "awsfc.cost.v1",
+  "rows": [
+    {
+      "date": "2024-02-01",
+      "service": "S3",
+      "currency": "USD",
+      "amount": "1.1",
+      "estimated": false
+    },
+    {
+      "date": "2024-02-02",
+      "service": "S3",
+      "currency": "USD",
+      "amount": "1.1",
+      "estimated": false
+    },
+    {
+      "date": "2024-02-03",
+      "service": "S3",
+      "currency": "USD",
+      "amount": "1.1",
+      "estimated": false
+    },
+    {
+      "date": "2024-02-04",
+      "service": "S3",
+      "currency": "USD",
+      "amount": "1.1",
+      "estimated": false
+    },
+    {
+      "date": "2024-02-05",
+      "service": "S3",
+      "currency": "USD",
+      "amount": "1.1",
+      "estimated": false
+    },
+    {
+      "date": "2024-02-06",
+      "service": "S3",
+      "currency": "USD",
+      "amount": "1.1",
+      "estimated": false
+    },
+    {
+      "date": "2024-02-07",
+      "service": "S3",
+      "currency": "USD",
+      "amount": "1.1",
+      "estimated": false
+    },
+    {
+      "date": "2024-02-08",
+      "service": "S3",
+      "currency": "USD",
+      "amount": "7.3",
+      "estimated": false
+    },
+    {
+      "date": "2024-02-08",
+      "service": "EC2",
+      "currency": "USD",
+      "amount": "-0.1",
+      "estimated": false
+    },
+    {
+      "date": "2024-02-08",
+      "service": "EC2",
+      "currency": "EUR",
+      "amount": "0.000000000001",
+      "estimated": false
+    },
+    {
+      "date": "2024-02-08",
+      "service": "EC2",
+      "currency": "USD",
+      "amount": "5",
+      "estimated": true
+    }
+  ]
+}

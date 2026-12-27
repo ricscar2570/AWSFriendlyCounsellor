@@ -128,6 +128,28 @@ with server() as base, sync_playwright() as p:
     download = download_info.value
     assert_true(download.suggested_filename.endswith(".json"), "backup download expected")
 
+    page.goto(f"{base}/index.html#/finops", wait_until="networkidle")
+    panel = page.locator(".ledger")
+    panel.locator('[data-cost="sample"]').click()
+    panel.get_by_text("Net 14.9", exact=True).wait_for(timeout=8000)
+    for action, fixture in [("report", "report.json"), ("batch", "costs.json")]:
+        with page.expect_download() as downloaded:
+            panel.locator(f'[data-cost="{action}"]').click()
+        value = json.loads(downloaded.value.path().read_text())
+        expected = json.loads((ROOT / "tests" / fixture).read_text())
+        if action == "batch":
+            for obj in [value, expected]:
+                obj["rows"].sort(key=lambda row: json.dumps(row, sort_keys=True))
+        assert_true(value == expected, "golden " + action)
+    page.set_viewport_size({"width": 390, "height": 844})
+    assert_true(panel.evaluate("el => el.scrollWidth <= el.clientWidth + 1"), "mobile ledger")
+    panel.locator("input").set_input_files({"name": "invalid.csv", "mimeType": "text/csv",
+        "buffer": b"date,service,currency,amount\n2026-02-31,S3,USD,4"})
+    panel.locator('[data-cost="import"]').click()
+    panel.get_by_text("1 rejected", exact=False).wait_for(timeout=5000)
+    assert_true(panel.locator("[data-export]").is_hidden(), "invalid batch blocked")
+    page.set_viewport_size({"width": 1280, "height": 720})
+
     # Persistence must survive a normal reload.
     page.goto(f"{base}/index.html#/dashboard", wait_until="networkidle")
     page.reload(wait_until="networkidle")

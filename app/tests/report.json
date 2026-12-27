@@ -1,0 +1,52 @@
+{
+  "version": "awsfc.report.v1",
+  "groups": [
+    {
+      "currency": "EUR",
+      "estimated": false,
+      "net": "0.000000000001",
+      "credits": "0",
+      "charges": "0.000000000001",
+      "services": {
+        "EC2": "0.000000000001"
+      },
+      "forecast_month": "2024-02",
+      "projection": null,
+      "anomalies": []
+    },
+    {
+      "currency": "USD",
+      "estimated": false,
+      "net": "14.9",
+      "credits": "-0.1",
+      "charges": "15",
+      "services": {
+        "EC2": "-0.1",
+        "S3": "15"
+      },
+      "forecast_month": "2024-02",
+      "projection": "54.0125",
+      "anomalies": [
+        {
+          "date": "2024-02-08",
+          "service": "S3",
+          "amount": "7.3",
+          "prior_seven_total": "7.7"
+        }
+      ]
+    },
+    {
+      "currency": "USD",
+      "estimated": true,
+      "net": "5",
+      "credits": "0",
+      "charges": "5",
+      "services": {
+        "EC2": "5"
+      },
+      "forecast_month": "2024-02",
+      "projection": null,
+      "anomalies": []
+    }
+  ]
+}

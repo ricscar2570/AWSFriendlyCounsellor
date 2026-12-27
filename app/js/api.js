@@ -18,6 +18,7 @@ function call(localName,path,opt){const s=loadSettings();if(s.authMode==='standa
 function query(path,{limit=50,cursor=null}={}){const q=new URLSearchParams();q.set('limit',String(limit));if(cursor)q.set('cursor',cursor);return `${path}?${q}`}
 
 export const api={
+  reconcileCosts:body=>request('/api/v1/finops/reconcile',{method:'POST',tenant:false,body}),
   health:()=>loadSettings().authMode==='standalone'?standaloneApi.health():loadSettings().authMode==='demo'?demoApi.health():request('/health/ready',{tenant:false}),
   me:()=>call('me','/api/v1/me',{tenant:false}),
   createTenant:p=>call('createTenant','/api/v1/tenants',{method:'POST',body:p,tenant:false,demoArgs:[p]}),
