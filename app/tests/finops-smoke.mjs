@@ -14,6 +14,8 @@ assert.deepEqual(audit.stats.reasons,{date:1,amount:1,currency:1,width:1});
 assert.equal(audit.exact.length,0);
 const net=await parse(csv+'2024-01-01,"S3, A",0.1,USD\n2024-01-01,"S3, A",0.2,USD\n2024-01-01,"S3, A",-0.3,USD');
 assert.equal(net.exact.length,2);
+assert.equal(net.rows.length,1);
+assert.equal(net.rows[0].amount,0);
 assert.equal(analyze(net.exact).groups[0].net,'0');
 assert.equal(analyze(net.exact).groups[0].charges,'0.3');
 assert.equal(analyze(sample.rows.slice(1,8)).groups[0].projection,null);

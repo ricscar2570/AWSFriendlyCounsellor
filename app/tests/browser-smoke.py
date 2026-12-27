@@ -164,6 +164,28 @@ with server() as base, sync_playwright() as p:
     page.locator("h1").filter(has_text="Good to see you").wait_for()
     context.set_offline(False)
 
+    # No workspace or tenant is required to review an export.
+    fresh = browser.new_context(service_workers="block")
+    review = fresh.new_page()
+    review.goto(f"{base}/index.html#/costs", wait_until="networkidle")
+    review.locator('[data-cost="sample"]').click()
+    review.get_by_text("Net 14.9", exact=True).wait_for(timeout=5000)
+    assert_true(review.locator('[data-cost="verify"]').count() == 0, "offline-only default")
+    review.evaluate("(url)=>localStorage.setItem('awsfc.settings.v1', JSON.stringify({authMode:'local', apiBaseUrl:url}))", base)
+    sent = []
+    def compare_api(route):
+        sent.append(route.request.post_data_json)
+        route.fulfill(json=json.loads((ROOT / "tests" / "report.json").read_text()))
+    review.route("**/api/v1/finops/reconcile", compare_api)
+    review.reload(wait_until="networkidle")
+    review.locator('[data-cost="sample"]').click()
+    review.get_by_text("Net 14.9", exact=True).wait_for(timeout=5000)
+    assert_true(not sent, "no implicit submission")
+    review.locator('[data-cost="verify"]').click()
+    review.get_by_text("API and local report match.", exact=True).wait_for(timeout=5000)
+    assert_true(len(sent) == 1 and sent[0]["version"] == "awsfc.cost.v1", "explicit send")
+    fresh.close()
+
     # Ignore Chromium's favicon lookup if any; application errors are not allowed.
     errors = [e for e in errors if "favicon.ico" not in e]
     assert_true(not errors, "browser errors: " + " | ".join(errors))

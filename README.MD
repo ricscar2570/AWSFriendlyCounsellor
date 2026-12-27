@@ -1,16 +1,16 @@
 # AWS Friendly Counsellor · Cloud Cost Data Engineering & FinOps
 
-Open [FinOps](https://ricscar2570.github.io/AWSFriendlyCounsellor/app/#/finops) and choose **Try synthetic data**. The expected USD actuals are 15 in charges, −0.10 in credits and 14.90 net. One S3 spike appears on 8 February. The leap-year month projection is 54.0125. EUR and estimated USD remain separate.
+Open [Cost reconciliation](https://ricscar2570.github.io/AWSFriendlyCounsellor/app/#/costs) and choose **Try synthetic data**. The expected USD actuals are 15 in charges, −0.10 in credits and 14.90 net. One S3 spike appears on 8 February. The leap-year month projection is 54.0125. EUR and estimated USD remain separate.
 
 ## From billing files to an auditable report
 
-1. Serve locally with `python -m http.server 8080` and open http://localhost:8080/app/#/finops. Choose a CUR CSV, NDJSON or gzip stream. For small JSON arrays use string amounts to avoid floating-point conversion. Include date, service, amount and currency. Missing service maps to Unspecified service. Estimated defaults to false. Standard CUR aliases include lineItem/UsageStartDate, product/ProductName, lineItem/UnblendedCost and lineItem/CurrencyCode. Unblended cost takes precedence over net unblended cost. Use consistent cost bases across files.
+1. Serve locally with `python -m http.server 5173` and open http://localhost:5173/app/#/costs. Choose a CUR CSV, NDJSON or gzip stream. For small JSON arrays use string amounts to avoid floating-point conversion. Include date, service, amount and currency. Missing service maps to Unspecified service. Estimated defaults to false. Standard CUR aliases include lineItem/UsageStartDate, product/ProductName, lineItem/UnblendedCost and lineItem/CurrencyCode. Unblended cost takes precedence over net unblended cost. Use consistent cost bases across files.
 2. **Reconcile locally** aggregates by calendar date, service, currency, estimated flag and sign. Invalid rows block the report. Decimal amounts support 18 integer and 12 fractional digits. No FX conversion. The projection extrapolates the latest month only for uninterrupted actuals from day one. A spike exceeds twice the positive mean of the prior seven consecutive service days. These rules assume full-day inputs.
 3. **Export report** for all groups or **Export batch** for up to 10,000 aggregates. The [companion API and local SQLite ledger](https://github.com/ricscar2570/aws-friendly-counsellor) consume awsfc.cost.v1. Local and Cognito modes allow explicit submission to the configured endpoint to compare reports. Standalone never requires cloud credentials. The existing project snapshot workflow retains its own limits. Treat all exports as confidential.
 
 ## Evidence
 
-Run `node app/tests/finops-smoke.mjs` for parity against the backend fixtures, or `node app/tests/benchmark-costs.mjs` on Node 24 for the [synthetic benchmark](app/tests/benchmark-result.json). A single local run processed 10,000,000 rows (252,000,029 bytes) into 400 aggregates in 38.43 seconds with zero rejects. Independently asserted net totals were EUR 287,000 and USD 573,000. Timing covers parsing and aggregation, excluding input generation, network, SQLite and cloud deployment. Memory grows with distinct groups. This low-cardinality workload is not a production throughput guarantee.
+Run `node app/tests/finops-smoke.mjs` for parity against the backend fixtures, or `node app/tests/benchmark-costs.mjs` on Node 24 for the [synthetic benchmark](app/tests/benchmark-result.json). A single local run processed 10,000,000 rows (252,000,029 bytes) into 400 aggregates in 41.99 seconds with zero rejects. Independently asserted net totals were EUR 287,000 and USD 573,000. Timing covers parsing and aggregation, excluding input generation, network, SQLite and cloud deployment. Memory grows with distinct groups. This low-cardinality workload is not a production throughput guarantee.
 
 ## Historical application notes
 

@@ -78,7 +78,17 @@ export function createCostAggregator({fallbackDate='',currency='USD'}={}){
       const exact=[...map.values()].map(row=>({...row,amount:money(row.amount)}))
         .sort((a,b)=>a.date.localeCompare(b.date)||a.service.localeCompare(b.service));
       if(exact.some(r=>units(r.amount)===null))throw new Error('Aggregate exceeds portable amount range');
-      return {exact,rows:exact.map(r=>({...r,amount:Number(r.amount)})),
+      // Project snapshots historically net credits within each daily service key.
+      const legacy=new Map();
+      for(const row of map.values()){
+        const k=[row.date,row.service,row.currency,row.estimated].join('\0');
+        const prev=legacy.get(k);
+        if(prev)prev.amount+=row.amount;
+        else legacy.set(k,{...row});
+      }
+      const rows=[...legacy.values()].map(r=>({...r,amount:Number(money(r.amount))}))
+        .sort((a,b)=>a.date.localeCompare(b.date)||a.service.localeCompare(b.service));
+      return {exact,rows,
               stats:{input_rows:input,accepted_rows:input-rejected,rejected_rows:rejected,
                      aggregated_rows:map.size,reasons}};
     }
